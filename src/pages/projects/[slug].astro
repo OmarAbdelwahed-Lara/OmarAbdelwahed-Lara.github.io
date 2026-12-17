@@ -21,6 +21,12 @@ const d = project.data;
 const { Content, headings } = await render(project);
 const toc = headings.filter((h) => h.depth === 2);
 const isPlanned = d.status === 'Planned';
+const CRUMBS: Record<string, { id: string; t: string }> = {
+  'mech-design': { id: 'mech-design', t: 'Mechanical design' },
+  mechatronics: { id: 'mechatronics', t: 'Mechatronics' },
+  manufacturing: { id: 'manufacturing', t: 'Manufacturing' },
+};
+const crumb = CRUMBS[d.group] ?? { id: 'more', t: 'More university projects' };
 const typeNames = { professional: 'Work', university: 'University', independent: 'Independent' } as const;
 const typeLabel = d.type === 'professional' ? 'Co-op work project' : `${typeNames[d.type]} project`;
 ---
@@ -31,7 +37,7 @@ const typeLabel = d.type === 'professional' ? 'Co-op work project' : `${typeName
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href={url('/projects/')}>Projects</a>
           <span aria-hidden="true">/</span>
-          <a href={url(`/projects/#${d.group === 'planned' ? 'independent' : d.group}`)}>{GROUPS[d.group].title.replace('Up next: ', '')}</a>
+          <a href={url(`/projects/#${crumb.id}`)}>{crumb.t}</a>
         </nav>
         <h1>{d.title}</h1>
         <p class="lede">{d.summary}</p>

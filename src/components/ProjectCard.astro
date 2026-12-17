@@ -20,14 +20,13 @@ const cats = d.categories.map(slugifyCategory).join(' ');
       )}
     </div>
     <div class="body">
-      <div class="meta">
-        <span class="status" data-status={d.status}>{d.status}</span>
-      </div>
+      {d.status !== 'Completed' && (
+        <div class="meta">
+          <span class="status" data-status={d.status}>{d.status}</span>
+        </div>
+      )}
       <h3>{d.title}</h3>
       <p>{d.summary}</p>
-      <ul class="tags" aria-label="Categories">
-        {d.categories.map((c) => <li class="tag">{c}</li>)}
-      </ul>
     </div>
   </a>
 </article>
