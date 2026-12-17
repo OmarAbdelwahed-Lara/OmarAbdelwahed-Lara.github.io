@@ -11,13 +11,14 @@ course: "MECH 4301, Composites"
 team: "Team of 5"
 highlight: "~80% natural materials"
 myContribution:
+  - Three concept designs, each modelled in SolidWorks as a separate part per layer, plus the MATLAB stiffness, mass and cost comparison and the weighted decision matrix used to pick the final concept.
   - Final CAD of the full ski (7 layer parts, drawing, material library, rendering).
   - Finite element analysis of the full ski for three load cases, with a mesh convergence study.
   - Ply-by-ply Tsai-Wu laminate check in SolidWorks and a second check in The Laminator.
   - Validation of all FEA results against patch-load hand calculations in MATLAB.
   - Failure assessment, rider rating and the report conclusion.
 teamContribution:
-  - Concept selection and literature review, the loads and snow model, material selection and lamina properties, and the bill of materials and cost.
+  - The literature review, the loads and snow model, material selection and lamina properties, and the bill of materials and cost.
 cover: ./render.jpg
 coverAlt: Rendering of the final ski with the PA11 topsheet, ash sidewall and base visible
 writeupPending: false
@@ -30,7 +31,24 @@ order: 2
 
 Most skis get their stiffness from glass or carbon fibre. Our team designed an all-mountain ski for an 80 kg intermediate rider that uses **flax fibre in a bio-based epoxy** around a **poplar wood core** instead. The final design is about **80% natural material by mass**.
 
-I owned the final design and the whole analysis side of the project: CAD, FEA, laminate failure checks and validation.
+I designed and compared the three concepts, then owned the final design and the whole analysis side of the project: CAD, FEA, laminate failure checks and validation.
+
+## Three concepts, one winner
+
+I developed three concepts that share the same outer shape, so only the inside of the ski changes. Each one was built in SolidWorks as an assembly with one part per layer, and I wrote a MATLAB script that worked out the stiffness, mass and material cost of each from the rule of mixtures, lamination theory and beam theory at the waist.
+
+![Cross-sections of the three concepts at the waist, with SolidWorks section views](./concepts.png)
+
+| | Full natural | Flax–carbon hybrid | Basalt–flax cap |
+|---|---|---|---|
+| Core | Poplar | Paulownia + carbon strips | Bamboo–paulownia |
+| Bending stiffness EI | 304 N·m² | **346 N·m²** | 262 N·m² |
+| Torsional stiffness GJ | 179 N·m² | 154 N·m² | **237 N·m²** |
+| Mass per ski | 1.58 kg | **1.39 kg** | 1.58 kg |
+| Natural content | **80%** | 75% | 57% |
+| Decision matrix (out of 500) | **456** | 394 | 413 |
+
+The full natural concept won the weighted decision matrix and stayed first when I changed the weights (equal weights, or no weight on sustainability at all). As a check, the masses from the CAD part volumes matched my hand calculations within 0.3%.
 
 ## The design
 
