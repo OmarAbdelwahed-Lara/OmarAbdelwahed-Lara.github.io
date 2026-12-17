@@ -19,8 +19,17 @@
           "status": "demonstrated",
           "note": "Static and thermal studies in SolidWorks; load cases in Fusion 360.",
           "evidence": [
+            "natural-fibre-composite-ski",
             "floating-solar-tracker",
             "generative-design-fuel-lever"
+          ]
+        },
+        {
+          "name": "Composite materials",
+          "status": "demonstrated",
+          "note": "Laminate design, Tsai-Wu failure checks and classical lamination theory.",
+          "evidence": [
+            "natural-fibre-composite-ski"
           ]
         },
         {
@@ -71,9 +80,11 @@
         },
         {
           "name": "Mechanics of materials",
-          "status": "coursework",
-          "note": "Materials and Structural Analysis coursework.",
-          "evidence": []
+          "status": "demonstrated",
+          "note": "Beam on elastic foundation, bending and laminate stress analysis.",
+          "evidence": [
+            "natural-fibre-composite-ski"
+          ]
         }
       ]
     },
@@ -85,6 +96,7 @@
           "status": "demonstrated",
           "note": "Part and assembly modelling, simulation.",
           "evidence": [
+            "natural-fibre-composite-ski",
             "floating-solar-tracker",
             "generative-design-fuel-lever",
             "electric-powered-rover",
@@ -113,6 +125,7 @@
           "status": "demonstrated",
           "note": "Vibration modelling, data processing and plotting.",
           "evidence": [
+            "natural-fibre-composite-ski",
             "mechanical-vibration-analysis"
           ]
         },

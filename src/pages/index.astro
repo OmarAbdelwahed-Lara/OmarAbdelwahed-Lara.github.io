@@ -11,7 +11,7 @@ import { url } from '../lib/url';
 const all = (await getCollection('projects')).filter((p) => !p.data.hidden);
 const byOrder = (a: any, b: any) => a.data.order - b.data.order;
 // Featured order follows Omar's ranking
-const featuredOrder = ['electric-powered-rover', 'floating-solar-tracker', 'generative-design-fuel-lever', 'laser-cutting-layout-optimization', 'cross-campus-conservation-capstone', 'design-file-quality-control'];
+const featuredOrder = ['natural-fibre-composite-ski', 'electric-powered-rover', 'floating-solar-tracker', 'generative-design-fuel-lever', 'laser-cutting-layout-optimization', 'cross-campus-conservation-capstone'];
 const featured = featuredOrder.map((id) => all.find((p) => p.id === id)).filter(Boolean) as typeof all;
 const planned = all.filter((p) => p.data.group === 'planned').sort(byOrder);
 

@@ -16,7 +16,7 @@ coverAlt: MG90S servo with labelled wires, transparent gear housing, motor casin
 writeupPending: false
 downloads: []
 featured: false
-order: 4
+order: 5
 ---
 
 ## Why this part

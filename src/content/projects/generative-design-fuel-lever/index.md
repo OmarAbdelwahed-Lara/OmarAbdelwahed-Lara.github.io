@@ -16,7 +16,7 @@ coverAlt: Fusion 360 generative design setup showing preserve geometry, loads an
 writeupPending: false
 downloads: []
 featured: true
-order: 2
+order: 3
 ---
 
 ## The brief
