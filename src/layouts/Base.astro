@@ -43,6 +43,7 @@ const personLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#080b12" />
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
