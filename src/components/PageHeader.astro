@@ -1,0 +1,24 @@
+---
+interface Props { label: string; num?: string; title: string; lede?: string; }
+const { label, num, title, lede } = Astro.props;
+---
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">{num && <span class="num">{num}</span>}{label}</p>
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-header {
+    padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+        position: relative; overflow: hidden;
+  }
+  .page-header::before {
+    content: ''; position: absolute; inset: -40% -10% auto auto; width: 70%; height: 140%; z-index: -1;
+    background: radial-gradient(closest-side, rgba(127, 178, 255, 0.14), transparent);
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); max-width: 20ch; }
+</style>

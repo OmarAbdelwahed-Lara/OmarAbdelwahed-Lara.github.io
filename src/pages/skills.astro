@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import skills from '../data/skills.json';
+import { url } from '../lib/url';
+
+const projects = (await getCollection('projects')).filter((p) => !p.data.hidden);
+const titleOf = (id: string) => projects.find((p) => p.id === id)?.data.title;
+const label: Record<string, string> = { demonstrated: 'Demonstrated', coursework: 'Coursework', developing: 'Developing' };
+---
+<Base title="Technical Skills" description="Engineering tools and technical areas of Omar Abdelwahed, separated into demonstrated experience and skills in development.">
+  <PageHeader
+    num="03" label="Skills"
+    title="Tools and technical areas"
+    lede="Demonstrated skills link to a project that shows them. Coursework means I studied it at university; developing means I'm building it through planned work."
+  >
+    <div class="legend" aria-hidden="true">
+      <span class="key demo">Demonstrated</span>
+      <span class="key course">Coursework</span>
+      <span class="key dev">Developing</span>
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container groups">
+      {skills.groups.map((g, gi) => (
+        <div class="group reveal">
+          <h2 class="g-title"><span class="num">{String(gi + 1).padStart(2, '0')}</span>{g.name}</h2>
+          <ul class="rows">
+            {g.items.map((s) => (
+              <li class="row" data-status={s.status}>
+                <div class="name">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>{s.name}</span>
+                  <span class="visually-hidden">({label[s.status]})</span>
+                </div>
+                <div class="detail">
+                  <p>{s.note}</p>
+                  {s.evidence.length > 0 && (
+                    <p class="ev">
+                      <span class="k">Shown in</span>{' '}
+                      {s.evidence.map((id, i) => (
+                        <>
+                          {i > 0 && ', '}
+                          <a href={url(`/projects/${id}/`)}>{titleOf(id) ?? id}</a>
+                        </>
+                      ))}
+                    </p>
+                  )}
+                </div>
+                <span class="badge">{label[s.status]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legend { display: flex; gap: 1.5rem; margin-top: 1.75rem; }
+  .key { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-2); }
+  .key::before { content: ''; width: 9px; height: 9px; border-radius: 50%; }
+  .key.demo::before { background: var(--accent); }
+  .key.dev::before { border: 1px solid var(--accent); }
+  .key.course::before { background: var(--accent-dim); }
+  .row[data-status='coursework'] .dot { background: var(--accent-dim); }
+  .row[data-status='coursework'] .badge { color: var(--text-2); }
+
+  .groups { display: grid; gap: 3.5rem; }
+  .g-title { display: flex; gap: 1rem; align-items: baseline; font-size: 1.35rem; margin-bottom: 1rem; }
+  .g-title .num { display: none; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+  .row {
+    display: grid; grid-template-columns: 260px 1fr 130px; gap: 1.5rem; align-items: baseline;
+    padding: 1.1rem 0; border-bottom: 1px solid var(--line);
+  }
+  .name { display: flex; align-items: center; gap: 0.7rem; font-weight: 500; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; transform: translateY(1px); }
+  .row[data-status='developing'] .dot { background: transparent; border: 1px solid var(--accent); }
+  .detail p { margin: 0; color: var(--text-2); font-size: 0.95rem; }
+  .detail .ev { margin-top: 0.3rem; font-size: 0.88rem; }
+  .ev .k { font-size: 0.82rem; color: var(--muted); margin-right: 0.3rem; }
+  .badge { font-size: 0.8rem; font-weight: 500; color: var(--accent); text-align: right; }
+  .row[data-status='developing'] .badge { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr auto; gap: 0.4rem 1rem; }
+    .detail { grid-column: 1 / -1; grid-row: 2; padding-left: 1.6rem; }
+  }
+</style>

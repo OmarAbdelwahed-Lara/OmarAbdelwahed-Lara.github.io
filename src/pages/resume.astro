@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import site from '../data/site.json';
+import experience from '../data/experience.json';
+import skills from '../data/skills.json';
+import { url } from '../lib/url';
+
+const projects = ((await getCollection('projects')).filter((p) => !p.data.hidden))
+  .filter((p) => p.data.type !== 'independent')
+  .sort((a, b) => a.data.order - b.data.order);
+const demonstrated = skills.groups.flatMap((g) => g.items.filter((i) => i.status === 'demonstrated').map((i) => i.name));
+const developing = skills.groups.flatMap((g) => g.items.filter((i) => i.status === 'developing').map((i) => i.name));
+const hasPdf = Boolean(site.resumePdf);
+---
+<Base title="Résumé" description="Résumé of Omar Abdelwahed, mechanical engineering student at York University.">
+  <PageHeader num="04" label="Résumé" title="Résumé">
+    <div class="actions no-print">
+      {hasPdf ? (
+        <a class="btn btn-primary" href={url(site.resumePdf)} download>Download PDF <span aria-hidden="true">↓</span></a>
+      ) : (
+        <span class="btn btn-primary" aria-disabled="true">PDF coming soon</span>
+      )}
+      {site.resumeUpdated && <span class="muted mono small">Updated {site.resumeUpdated}</span>}
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container narrow">
+      {!hasPdf && (
+        <div class="placeholder no-print">
+          <span class="ph-label">Résumé PDF pending</span>
+          <p>The downloadable PDF will be added here. The summary below is generated from the information on this site.</p>
+        </div>
+      )}
+
+      <div class="sheet">
+        <header class="sheet-head">
+          <h2>{site.name}</h2>
+          <p>{site.shortRole} · {site.location}</p>
+        </header>
+
+        <section>
+          <h3>Education</h3>
+          <div class="item">
+            <div><strong>{site.education.degree}</strong><br />{site.education.school}</div>
+            <span class="when">Expected {site.education.expected}</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Experience</h3>
+          {experience.map((j) => (
+            <div class="item">
+              <div>
+                <strong>{j.organization}</strong> — {j.title || `${j.department} Department`}{j.location && <span class="muted"> · {j.location}</span>}
+                <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+              </div>
+              <span class="when">{j.dates || <span class="tbc">Dates TBA</span>}</span>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h3>Projects</h3>
+          {projects.map((p) => (
+            <div class="item">
+              <div><a href={url(`/projects/${p.id}/`)}><strong>{p.data.title}</strong></a> — {p.data.summary}</div>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h3>Technical skills</h3>
+          <p><strong>Demonstrated:</strong> {demonstrated.join(', ')}</p>
+          <p><strong>Developing:</strong> {developing.join(', ')}</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .small { font-size: 0.8rem; }
+  .placeholder { margin-bottom: 2rem; }
+  .sheet { background: var(--surface); border: 1px solid var(--line); padding: clamp(1.5rem, 4vw, 3rem); }
+  .sheet-head { border-bottom: 1px solid var(--line-2); padding-bottom: 1.2rem; margin-bottom: 1.5rem; }
+  .sheet-head h2 { margin: 0 0 0.3rem; font-size: 1.7rem; }
+  .sheet-head p { margin: 0; color: var(--text-2); }
+  .sheet section + section { margin-top: 1.75rem; }
+  .sheet h3 { font: 500 0.72rem/1 var(--font-mono);  color: var(--accent); margin-bottom: 0.9rem; }
+  .item { display: flex; justify-content: space-between; gap: 1.5rem; margin-bottom: 0.9rem; color: var(--text-2); font-size: 0.96rem; }
+  .item strong { color: var(--text); font-weight: 500; }
+  .item ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+  .item a { color: inherit; text-decoration: none; }
+  .item a:hover strong { color: var(--accent); }
+  .when { font: 0.8rem/1.6 var(--font-mono); color: var(--muted); white-space: nowrap; }
+  .tbc { color: var(--warn); }
+  .sheet p { color: var(--text-2); font-size: 0.96rem; margin-bottom: 0.5rem; }
+  .sheet p strong { color: var(--text); font-weight: 500; }
+  @media (max-width: 560px) { .item { flex-direction: column; gap: 0.2rem; } }
+  @media print {
+    .sheet { border: 0; padding: 0; background: none; }
+    .item strong, .sheet-head h2, .sheet p strong { color: #000; }
+  }
+</style>

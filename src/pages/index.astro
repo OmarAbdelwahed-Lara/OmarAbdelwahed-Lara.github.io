@@ -1,0 +1,199 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../content/projects/floating-solar-tracker/prototype.jpg';
+import heroImg2 from '../content/projects/floating-solar-tracker/cad-render.jpg';
+import ProjectCard from '../components/ProjectCard.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+
+const all = (await getCollection('projects')).filter((p) => !p.data.hidden);
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+// Featured order follows Omar's ranking
+const featuredOrder = ['electric-powered-rover', 'floating-solar-tracker', 'generative-design-fuel-lever', 'laser-cutting-layout-optimization', 'cross-campus-conservation-capstone', 'design-file-quality-control'];
+const featured = featuredOrder.map((id) => all.find((p) => p.id === id)).filter(Boolean) as typeof all;
+const planned = all.filter((p) => p.data.group === 'planned').sort(byOrder);
+
+const specs = [
+  { k: 'Program', v: 'B.Eng. Mechanical' },
+  { k: 'School', v: 'Lassonde, York University' },
+  { k: 'Expected', v: site.education.expected },
+  { k: 'Based in', v: site.location },
+];
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+        <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="num">Portfolio</span>Mechanical Engineering</p>
+        <h1>{site.name}</h1>
+        <p class="subtitle">{site.subtitle}</p>
+        <p class="lede">
+          I'm a mechanical engineering student at York University's Lassonde School of Engineering, with
+          hands-on experience in mechanical design, manufacturing, automation and engineering analysis. I like
+          taking ideas past the classroom: modelling them, building them, testing them, and fixing what breaks.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href={url('/projects/')}>View projects <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href={url('/resume/')}>Résumé</a>
+          <a class="btn" href={url('/contact/')}>Contact</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <a class="shot shot-main" href={url('/projects/floating-solar-tracker/')}>
+          <Image src={heroImg} alt="Floating sun-tracking solar panel prototype" widths={[400, 700]} sizes="(max-width: 980px) 60vw, 380px" loading="eager" />
+        </a>
+        <a class="shot shot-side" href={url('/projects/floating-solar-tracker/')}>
+          <Image src={heroImg2} alt="CAD assembly of the floating solar panel" widths={[300, 600]} sizes="240px" loading="eager" />
+        </a>
+        <a class="stat-card" href={url('/projects/#professional')}>
+          <span class="sv">1,200+</span>
+          <span class="sk">education kits produced by my co-op production team</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="spec-strip">
+        {specs.map((s) => (
+          <div>
+            <dt>{s.k}</dt>
+            <dd>{s.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">01</span>Selected work</p>
+          <h2>Featured projects</h2>
+        </div>
+        <a class="text-link" href={url('/projects/')}>All projects <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="cards">
+        {featured.map((p, i) => <ProjectCard project={p} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNED INDEPENDENT WORK -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">02</span>Independent work</p>
+          <h2>What I'm building next</h2>
+        </div>
+        <a class="text-link" href={url('/projects/#independent')}>Project plans <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <p class="lede reveal">
+        A series of self-directed design and simulation studies, started over winter break 2026. Each one is listed
+        here as planned until there is real work to show.
+      </p>
+      <ol class="plan-list reveal">
+        {planned.map((p, i) => (
+          <li>
+            <a href={url(`/projects/${p.id}/`)}>
+              <span class="n">P{String(i + 1).padStart(2, '0')}</span>
+              <span class="t">{p.data.title}</span>
+              <span class="c">{p.data.categories.join(' · ')}</span>
+              <span class="status" data-status={p.data.status}>{p.data.status}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- DIRECTION -->
+  <section class="section">
+    <div class="container direction reveal">
+      <div>
+        <p class="eyebrow"><span class="num">03</span>Direction</p>
+        <h2>Engineering, with a view to service</h2>
+      </div>
+      <div>
+        <p class="lede">
+          My long-term goal is to serve as a commissioned engineering officer in the Canadian Armed Forces,
+          with Electrical and Mechanical Engineering (EME) Officer as my first choice. I'm interested in how
+          vehicles and equipment are kept reliable in demanding conditions, and in leading the people who do that work.
+        </p>
+        <a class="text-link" href={url('/about/#aspirations')}>Career aspirations <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::after {
+    content: ''; position: absolute; inset: 0; z-index: -2;
+    background: radial-gradient(ellipse 60% 50% at 75% 30%, rgba(60, 90, 131, 0.18), transparent 70%);
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center;
+    padding-top: clamp(3.5rem, 9vw, 7rem); padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .hero h1 { margin-bottom: 0.35em; }
+  .subtitle {
+    font-size: clamp(0.95rem, 1.4vw, 1.08rem); font-weight: 500;
+    color: var(--accent); margin-bottom: 1.6rem; max-width: 60ch;
+  }
+  .hero .lede { margin-bottom: 2rem; }
+  .cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .hero-art { position: relative; max-width: 500px; justify-self: end; width: 100%; aspect-ratio: 1 / 1.05; }
+  .shot { position: absolute; display: block; overflow: hidden; border-radius: 22px; background: #fff;
+    box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.8); transition: transform 0.3s var(--ease); }
+  .shot :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .shot:hover { transform: translateY(-4px); }
+  .shot-main { left: 0; top: 0; width: 66%; height: 88%; }
+  .shot-side { right: 0; top: 12%; width: 46%; height: 42%; border: 4px solid var(--bg); }
+  .stat-card { position: absolute; right: 2%; bottom: 4%; width: 52%; padding: 1rem 1.2rem; border-radius: 18px;
+    background: rgba(17, 23, 35, 0.92); border: 1px solid var(--line-2); backdrop-filter: blur(8px);
+    text-decoration: none; display: grid; gap: 0.25rem; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.8); }
+  .stat-card .sv { font-size: 1.8rem; font-weight: 600; color: var(--accent); line-height: 1; }
+  .stat-card .sk { font-size: 0.85rem; color: var(--text-2); line-height: 1.35; }
+
+  .spec-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 clamp(2.5rem, 5vw, 4rem); }
+  .spec-strip div { padding: 0.6rem 1rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); display: flex; gap: 0.5rem; align-items: baseline; }
+  .spec-strip dt { font-size: 0.8rem; color: var(--muted); }
+  .spec-strip dd { margin: 0; font-size: 0.92rem; color: var(--text); font-weight: 500; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+
+  .plan-list { list-style: none; padding: 0.25rem 1rem; margin: 2rem 0 0; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); }
+  .plan-list li:last-child a { border-bottom: 0; }
+  .plan-list a {
+    display: grid; grid-template-columns: 3.5rem 1fr auto auto; gap: 1.25rem; align-items: center;
+    padding: 1.1rem 0.25rem; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text);
+    transition: background 0.2s var(--ease), padding 0.25s var(--ease);
+  }
+  .plan-list a:hover { padding-left: 0.75rem; }
+  .plan-list .n { font-size: 0.85rem; color: var(--muted); }
+  .plan-list .t { font-weight: 500; }
+  .plan-list .c { font-size: 0.85rem; color: var(--muted); text-align: right; }
+
+  .direction { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
+  .direction h2 { max-width: 14ch; }
+
+  @media (max-width: 980px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { justify-self: center; max-width: 440px; }
+  }
+  @media (max-width: 760px) {
+    .cards { grid-template-columns: 1fr; }
+    .plan-list a { grid-template-columns: 2.75rem 1fr; row-gap: 0.4rem; }
+    .plan-list .c { grid-column: 2; text-align: left; }
+    .plan-list .status { grid-column: 2; }
+    .direction { grid-template-columns: 1fr; gap: 1rem; }
+    .hero-art { max-width: 360px; }
+  }
+</style>

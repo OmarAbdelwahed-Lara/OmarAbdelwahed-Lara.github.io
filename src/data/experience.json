@@ -1,0 +1,73 @@
+[
+  {
+    "organization": "The STEAM Project",
+    "department": "Production & Manufacturing",
+    "title": "Production/Manufacturing Assistant (Co-op)",
+    "dates": "May 2026 – Aug 2026",
+    "location": "Richmond Hill, ON",
+    "summary": "Co-op term on a small production team that manufactures, checks and packs hands-on STEAM education kits for the organization's camp locations. I worked from digital design files and raw material through laser cutting, 3D printing, assembly, quality checks and packing.",
+    "stats": [
+      {
+        "v": "1,200+",
+        "k": "kits completed by the production team"
+      },
+      {
+        "v": "300+",
+        "k": "kits I personally worked on"
+      },
+      {
+        "v": "~40 → ~60",
+        "k": "team record for kits completed in one day"
+      },
+      {
+        "v": "~5",
+        "k": "camp locations supplied"
+      }
+    ],
+    "points": [
+      "Contributed to the manufacture, assembly, quality control and packing of 1,200+ STEAM project kits with a ~4-person production team supplying ~5 camp locations, personally working on 300+ kits.",
+      "Operated 2 laser cutters (including Epilog laser and engraving equipment) and Prusa and Bambu 3D printers independently by the end of the term: setting machine origins, verifying cut and engrave settings, and troubleshooting failed cuts and prints.",
+      "Re-dimensioned and re-arranged parts on laser-cutting sheets to fit more components per run, reducing wasted material and extra machine runs; the improvement was recognized by the production manager.",
+      "Checked design files before production batches of ~50–80 units and caught an engraving line set as a full cut, preventing a batch of defective parts, wasted material and rework.",
+      "Monitored inventory and submitted precise material requests (item, specification, quantity, project, deadline and urgency) so shortages were flagged before they delayed shipments.",
+      "Helped the team raise its one-day record from ~40 to ~60 completed kits."
+    ],
+    "link": {
+      "label": "Read the co-op case studies",
+      "href": "/projects/#professional"
+    }
+  },
+  {
+    "organization": "Electric Powered Rover Project",
+    "department": "",
+    "title": "Engineering Intern",
+    "dates": "May 2024 – Sept 2024",
+    "location": "Toronto, ON",
+    "summary": "Mechanical design and prototyping of a modular, battery-powered rover.",
+    "points": [
+      "Designed and developed a modular, battery-powered rover for environmental monitoring, aligned with UN Climate Action goals.",
+      "Delivered a lightweight chassis with a detachable three-position gearbox.",
+      "Used SolidWorks for mechanical design and 3D printing for rapid prototyping.",
+      "Worked with the team on testing, performance tuning and design reliability.",
+      "Presented project outcomes to stakeholders."
+    ],
+    "link": {
+      "label": "See the rover project",
+      "href": "/projects/electric-powered-rover/"
+    }
+  },
+  {
+    "organization": "The Home Depot Canada",
+    "department": "Tool Rental · Permanent part-time",
+    "title": "Tool Rental Associate",
+    "dates": "May 2023 – Present",
+    "location": "Richmond Hill, ON",
+    "summary": "Hands-on maintenance and repair of the construction and industrial equipment we rent out, and the technical advice that goes with it.",
+    "points": [
+      "Diagnose and repair construction and industrial tools, using mechanical troubleshooting to keep equipment running safely.",
+      "Guide customers on choosing the right tool and operating it safely.",
+      "Carry out preventative maintenance and inspections to extend equipment life and keep it performing.",
+      "Work with the team to streamline inventory and speed up service turnaround, building hands-on experience with pneumatic and hydraulic systems."
+    ]
+  }
+]

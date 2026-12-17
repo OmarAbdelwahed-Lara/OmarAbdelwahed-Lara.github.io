@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import site from '../data/site.json';
+
+const items = [
+  { k: 'Email', v: site.email, href: site.email ? `mailto:${site.email}` : '', show: site.email },
+  { k: 'LinkedIn', v: site.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: site.linkedin, show: site.linkedin },
+  { k: 'GitHub', v: site.github.replace(/^https?:\/\//, ''), href: site.github, show: site.github },
+];
+---
+<Base title="Contact" description="Contact Omar Abdelwahed about engineering opportunities.">
+  <PageHeader
+    num="05" label="Contact"
+    title="Get in touch"
+    lede="I'm open to conversations about engineering roles, co-op and new-graduate opportunities, and defence and aerospace careers."
+  />
+
+  <section class="section">
+    <div class="container narrow">
+      <ul class="contact-list">
+        {items.map((i) => (
+          <li class="frame">
+            <span class="k">{i.k}</span>
+            {i.show ? (
+              <a href={i.href} rel={i.k === 'Email' ? undefined : 'noopener'}>{i.v} <span aria-hidden="true">↗</span></a>
+            ) : (
+              <span class="tbc">To be added</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .contact-list li {
+    display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 1rem;
+    padding: 1.4rem 1.5rem; background: var(--surface); border: 1px solid var(--line);
+  }
+  .k { font: 0.7rem/1 var(--font-mono);  color: var(--muted); }
+  .contact-list a { font-size: 1.1rem; text-decoration: none; overflow-wrap: anywhere; }
+  .tbc { font: 0.8rem/1 var(--font-mono); color: var(--warn); }
+  @media (max-width: 560px) { .contact-list li { grid-template-columns: 1fr; gap: 0.5rem; } }
+</style>

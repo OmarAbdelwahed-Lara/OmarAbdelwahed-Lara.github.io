@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { CATEGORIES, GROUPS } from '../../content.config';
+import { url, slugifyCategory } from '../../lib/url';
+
+const all = (await getCollection('projects')).filter((p) => !p.data.hidden);
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const independent = all.filter((p) => p.data.group === 'planned').sort(byOrder);
+const groups = (Object.keys(GROUPS) as (keyof typeof GROUPS)[])
+  .filter((g) => g !== 'planned')
+  .map((g) => ({ id: g, ...GROUPS[g], items: all.filter((p) => p.data.group === g).sort(byOrder) }))
+  .filter((g) => g.items.length > 0);
+const used = CATEGORIES.filter((c) => all.filter((p) => p.data.categories.includes(c)).length >= 2);
+---
+<Base title="Engineering Projects" description="Engineering projects by Omar Abdelwahed: manufacturing case studies from a co-op term, university design projects and independent CAD, CFD and FEA studies.">
+  <PageHeader
+    num="02" label="Projects"
+    title="Engineering projects"
+    lede="Design, mechatronics and manufacturing work, from university projects to my co-op, plus what I'm building next."
+  >
+    <div class="filters" role="group" aria-label="Filter projects by category">
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      {used.map((c) => (
+        <button type="button" class="chip" aria-pressed="false" data-filter={slugifyCategory(c)}>{c}</button>
+      ))}
+    </div>
+  </PageHeader>
+
+  {groups.map((g) => (
+    <section class="section group" id={g.id}>
+      <div class="container">
+        <div class="group-head">
+          <h2>{g.title}</h2>
+          <p class="muted">{g.blurb}</p>
+        </div>
+        <div class="cards">
+          {g.items.map((p, i) => <ProjectCard project={p} index={i} />)}
+        </div>
+        <p class="empty muted" hidden>Nothing in this category here.</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="section group" id="independent">
+    <div class="container">
+      <div class="group-head">
+        <h2>Up next: independent projects</h2>
+        <p class="muted">Self-directed design and simulation studies I'm planning. No results are shown until the work exists.</p>
+      </div>
+      <ul class="plans">
+        {independent.map((p) => (
+          <li class="plan reveal" data-categories={p.data.categories.map(slugifyCategory).join(' ')}>
+            <a href={url(`/projects/${p.id}/`)}>
+              <span class="t">{p.data.title}</span>
+              <span class="s">{p.data.summary}</span>
+              <span class="c">{p.data.categories.join(' · ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="empty muted" hidden>No independent projects in this category yet.</p>
+    </div>
+  </section>
+
+  <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .chip {
+    font: 500 0.85rem/1 var(--font-sans); color: var(--text-2);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 0.6rem 1rem; min-height: 38px; cursor: pointer;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .chip:hover { border-color: var(--accent-dim); color: var(--text); }
+  .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #07111f; }
+
+  .group-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: end; margin-bottom: 2.25rem; }
+  .group-head h2 { margin: 0; }
+  .group-head p { margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .empty { margin: 0; padding: 2rem 0; font-size: 0.95rem; }
+  .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+  .plan a { display: grid; gap: 0.45rem; height: 100%; padding: 1.2rem 1.3rem; border-radius: var(--radius); background: var(--surface); border: 1px dashed var(--line-2); text-decoration: none; color: var(--text); transition: border-color 0.2s var(--ease), transform 0.2s var(--ease); }
+  .plan a:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+  .plan .t { font-weight: 600; }
+  .plan .s { font-size: 0.9rem; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .plan .c { font-size: 0.8rem; color: var(--muted); }
+
+  @media (max-width: 980px) { .cards, .plans { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) {
+    .cards, .plans { grid-template-columns: 1fr; }
+    .group-head { grid-template-columns: 1fr; gap: 0.75rem; }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const status = document.getElementById('filter-status');
+  const apply = (f: string) => {
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
+      let n = 0;
+      g.querySelectorAll<HTMLElement>('.card, .plan').forEach((c) => {
+        const match = f === 'all' || (c.dataset.categories || '').split(' ').includes(f);
+        c.hidden = !match;
+        if (match) { n++; c.classList.add('is-visible'); }
+      });
+      const empty = g.querySelector<HTMLElement>('.empty');
+      if (empty) empty.hidden = n > 0;
+      shown += n;
+    });
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === f)));
+    if (status) status.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
+  };
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const f = c.dataset.filter || 'all';
+    apply(f);
+    history.replaceState(null, '', f === 'all' ? location.pathname : `${location.pathname}?category=${f}`);
+  }));
+  const initial = new URLSearchParams(location.search).get('category');
+  if (initial && document.querySelector(`.chip[data-filter="${CSS.escape(initial)}"]`)) apply(initial);
+</script>

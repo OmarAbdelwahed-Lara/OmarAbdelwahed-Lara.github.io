@@ -1,0 +1,103 @@
+---
+import { url } from '../lib/url';
+
+const links = [
+  { href: '/about/', label: 'About' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/skills/', label: 'Skills' },
+  { href: '/resume/', label: 'Résumé' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href.replace(/\/$/, '')));
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href={url('/')} aria-label="Omar Abdelwahed — home">
+      <span class="mark" aria-hidden="true">OA</span>
+      <span class="brand-name">Omar Abdelwahed</span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="visually-hidden">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={url(l.href)} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(8, 11, 18, 0.78);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 4.25rem; }
+
+  .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text); }
+  .mark {
+    display: grid; place-items: center; width: 2.1rem; height: 2.1rem;
+    border: 1px solid var(--accent-dim); font: 500 0.78rem/1 var(--font-mono); letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  .brand-name { font-weight: 500; letter-spacing: -0.01em; }
+
+  .nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .nav a {
+    display: block; padding: 0.55rem 0.85rem; text-decoration: none;
+    color: var(--text-2); font-size: 0.93rem; border-radius: var(--radius);
+    transition: color 0.2s var(--ease);
+  }
+  .nav a:hover { color: var(--text); }
+  .nav a[aria-current='page'] { color: var(--text); box-shadow: inset 0 -1px 0 var(--accent); border-radius: 0; }
+
+  .menu-btn { display: none; }
+
+  @media (max-width: 760px) {
+    .menu-btn {
+      display: grid; place-items: center; width: 44px; height: 44px; margin-right: -0.6rem;
+      background: none; border: 0; color: var(--text); cursor: pointer;
+    }
+    .bars { display: grid; gap: 6px; width: 22px; }
+    .bars span { display: block; height: 1.5px; background: currentColor; transition: transform 0.25s var(--ease); }
+    .menu-btn[aria-expanded='true'] .bars span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .menu-btn[aria-expanded='true'] .bars span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+    .nav {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      display: none;
+    }
+    .nav.open { display: block; }
+    .nav ul { flex-direction: column; padding: 0.5rem var(--pad) 1.25rem; gap: 0; }
+    .nav a { padding: 0.9rem 0; font-size: 1.05rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .nav a[aria-current='page'] { box-shadow: none; color: var(--accent); }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const close = () => { btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); };
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('open', !open);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', close);
+  }
+</script>

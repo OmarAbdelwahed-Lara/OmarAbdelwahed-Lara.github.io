@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { url } from '../lib/url';
+---
+<Base title="Page not found">
+  <PageHeader num="404" label="Not found" title="This page doesn't exist." lede="The link may be out of date, or the page may have moved.">
+    <p style="margin-top:2rem"><a class="btn" href={url('/')}>Back to home <span class="arrow" aria-hidden="true">→</span></a></p>
+  </PageHeader>
+</Base>

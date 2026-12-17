@@ -1,0 +1,311 @@
+{
+  "_howTo": "status: \"demonstrated\" (shown in a project on this site; list the project page names in evidence), \"coursework\" (studied at university, not yet shown in a project page) or \"developing\" (learning it through planned work).",
+  "groups": [
+    {
+      "name": "Mechanical engineering",
+      "items": [
+        {
+          "name": "Mechanical design",
+          "status": "demonstrated",
+          "note": "Mechanisms, chassis and mounts taken from sketches through CAD to prototypes.",
+          "evidence": [
+            "electric-powered-rover",
+            "floating-solar-tracker",
+            "bio-inspired-hopper"
+          ]
+        },
+        {
+          "name": "Structural analysis and FEA",
+          "status": "demonstrated",
+          "note": "Static and thermal studies in SolidWorks; load cases in Fusion 360.",
+          "evidence": [
+            "floating-solar-tracker",
+            "generative-design-fuel-lever"
+          ]
+        },
+        {
+          "name": "Engineering calculations",
+          "status": "demonstrated",
+          "note": "Battery sizing, buoyancy, stability and structural loads.",
+          "evidence": [
+            "floating-solar-tracker"
+          ]
+        },
+        {
+          "name": "Mechanical power transmission",
+          "status": "demonstrated",
+          "note": "Three-position gearbox on a modular rover.",
+          "evidence": [
+            "electric-powered-rover"
+          ]
+        },
+        {
+          "name": "Thermodynamics",
+          "status": "demonstrated",
+          "note": "Vapour-compression refrigeration design.",
+          "evidence": [
+            "refrigeration-system-design"
+          ]
+        },
+        {
+          "name": "Fluid mechanics",
+          "status": "demonstrated",
+          "note": "Wind tunnel drag measurement.",
+          "evidence": [
+            "wind-tunnel-sphere-drag"
+          ]
+        },
+        {
+          "name": "Mechanical vibrations",
+          "status": "demonstrated",
+          "note": "Modelling and plotting system response in MATLAB.",
+          "evidence": [
+            "mechanical-vibration-analysis"
+          ]
+        },
+        {
+          "name": "Heat transfer",
+          "status": "coursework",
+          "note": "Thermal and Fluid Sciences coursework; applied in the planned electronics cooling study.",
+          "evidence": []
+        },
+        {
+          "name": "Mechanics of materials",
+          "status": "coursework",
+          "note": "Materials and Structural Analysis coursework.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "name": "CAD and engineering software",
+      "items": [
+        {
+          "name": "SolidWorks",
+          "status": "demonstrated",
+          "note": "Part and assembly modelling, simulation.",
+          "evidence": [
+            "floating-solar-tracker",
+            "generative-design-fuel-lever",
+            "electric-powered-rover",
+            "bio-inspired-hopper"
+          ]
+        },
+        {
+          "name": "Autodesk Fusion 360 (Generative Design)",
+          "status": "demonstrated",
+          "note": "Generative studies comparing alloys and manufacturing methods.",
+          "evidence": [
+            "generative-design-fuel-lever"
+          ]
+        },
+        {
+          "name": "AutoCAD",
+          "status": "demonstrated",
+          "note": "2D drafting alongside SolidWorks models.",
+          "evidence": [
+            "bio-inspired-hopper",
+            "electric-powered-rover"
+          ]
+        },
+        {
+          "name": "MATLAB",
+          "status": "demonstrated",
+          "note": "Vibration modelling, data processing and plotting.",
+          "evidence": [
+            "mechanical-vibration-analysis"
+          ]
+        },
+        {
+          "name": "Coolselector",
+          "status": "demonstrated",
+          "note": "Refrigeration component selection.",
+          "evidence": [
+            "refrigeration-system-design"
+          ]
+        },
+        {
+          "name": "Intel Quartus",
+          "status": "demonstrated",
+          "note": "Verilog development for an FPGA.",
+          "evidence": [
+            "sequence-memory-game"
+          ]
+        },
+        {
+          "name": "Excel and Google Sheets",
+          "status": "demonstrated",
+          "note": "Production, inventory and progress tracking.",
+          "evidence": [
+            "production-workflow-continuity"
+          ]
+        },
+        {
+          "name": "STAR-CCM+",
+          "status": "developing",
+          "note": "CFD for the planned cooling, aerodynamics and manifold studies.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "name": "Manufacturing and prototyping",
+      "items": [
+        {
+          "name": "Laser cutting and engraving",
+          "status": "demonstrated",
+          "note": "Independent operation of production laser cutters, including Epilog equipment.",
+          "evidence": [
+            "laser-cutting-layout-optimization",
+            "design-file-quality-control"
+          ]
+        },
+        {
+          "name": "3D printing",
+          "status": "demonstrated",
+          "note": "Prusa and Bambu printers in production; PLA prototype parts.",
+          "evidence": [
+            "additive-manufacturing-operations",
+            "floating-solar-tracker"
+          ]
+        },
+        {
+          "name": "Design for manufacturability",
+          "status": "demonstrated",
+          "note": "Designing around print-bed limits; comparing casting and additive outcomes.",
+          "evidence": [
+            "floating-solar-tracker",
+            "generative-design-fuel-lever"
+          ]
+        },
+        {
+          "name": "Quality control",
+          "status": "demonstrated",
+          "note": "Pre-production file, material and machine checks.",
+          "evidence": [
+            "design-file-quality-control"
+          ]
+        },
+        {
+          "name": "Production planning",
+          "status": "demonstrated",
+          "note": "Prioritizing a multi-site queue by deadline, materials and machine time.",
+          "evidence": [
+            "production-workflow-continuity"
+          ]
+        },
+        {
+          "name": "Process improvement",
+          "status": "demonstrated",
+          "note": "Laser sheet layouts that fit more parts per run.",
+          "evidence": [
+            "laser-cutting-layout-optimization"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mechatronics and automation",
+      "items": [
+        {
+          "name": "Arduino",
+          "status": "demonstrated",
+          "note": "Sensor reading and servo and pump control.",
+          "evidence": [
+            "floating-solar-tracker",
+            "smart-plant-watering-system"
+          ]
+        },
+        {
+          "name": "Sensor integration",
+          "status": "demonstrated",
+          "note": "LDR voltage dividers and soil moisture sensing.",
+          "evidence": [
+            "floating-solar-tracker",
+            "smart-plant-watering-system"
+          ]
+        },
+        {
+          "name": "Servo motors",
+          "status": "demonstrated",
+          "note": "Two-axis panel actuation; MG90S teardown.",
+          "evidence": [
+            "floating-solar-tracker",
+            "servo-reverse-engineering"
+          ]
+        },
+        {
+          "name": "IoT monitoring",
+          "status": "demonstrated",
+          "note": "Arduino IoT Cloud dashboard over Wi-Fi.",
+          "evidence": [
+            "floating-solar-tracker"
+          ]
+        },
+        {
+          "name": "FPGA and Verilog",
+          "status": "demonstrated",
+          "note": "Combinational and sequential logic on a DE10-Lite.",
+          "evidence": [
+            "sequence-memory-game"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Equipment and maintenance",
+      "items": [
+        {
+          "name": "Mechanical troubleshooting and repair",
+          "status": "demonstrated",
+          "note": "Diagnosing and repairing construction and industrial rental tools at The Home Depot.",
+          "evidence": []
+        },
+        {
+          "name": "Preventive maintenance and inspection",
+          "status": "demonstrated",
+          "note": "Routine inspections and servicing of rental equipment.",
+          "evidence": []
+        },
+        {
+          "name": "Hydraulic and pneumatic systems",
+          "status": "demonstrated",
+          "note": "Hands-on with hydraulic and pneumatic rental equipment.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "name": "Professional",
+      "items": [
+        {
+          "name": "Technical report writing",
+          "status": "demonstrated",
+          "note": "Design reports, reflections and reverse-engineering analysis.",
+          "evidence": [
+            "floating-solar-tracker",
+            "servo-reverse-engineering"
+          ]
+        },
+        {
+          "name": "Root-cause analysis",
+          "status": "demonstrated",
+          "note": "Production troubleshooting; capstone problem definition.",
+          "evidence": [
+            "design-file-quality-control",
+            "cross-campus-conservation-capstone"
+          ]
+        },
+        {
+          "name": "Interdisciplinary teamwork",
+          "status": "demonstrated",
+          "note": "Five-person design team; interdisciplinary capstone.",
+          "evidence": [
+            "floating-solar-tracker",
+            "cross-campus-conservation-capstone"
+          ]
+        }
+      ]
+    }
+  ]
+}

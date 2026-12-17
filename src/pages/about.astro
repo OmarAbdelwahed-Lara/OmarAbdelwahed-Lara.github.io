@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import site from '../data/site.json';
+import experience from '../data/experience.json';
+import activities from '../data/activities.json';
+import { url } from '../lib/url';
+
+const interests = [
+  'Mechanical systems design',
+  'Product development',
+  'Manufacturing engineering',
+  'CAD and simulation',
+  'Mechatronics and automation',
+  'Renewable energy',
+  'Thermodynamics and fluid mechanics',
+  'Structural analysis',
+  'Engineering optimization',
+  'Defence and aerospace engineering',
+  'Engineering leadership',
+];
+
+const aspirations = [
+  { t: 'Electrical and Mechanical Engineering Officer', d: 'My first choice of occupation in the Canadian Armed Forces: responsible for keeping vehicles, weapons systems and equipment serviceable, and for leading the technicians who maintain them.' },
+  { t: 'Aerospace Engineering Officer', d: 'My second choice: the same blend of engineering and leadership, applied to aircraft and their support systems.' },
+  { t: 'Mechanical systems reliability', d: 'Understanding why equipment fails, and designing maintenance and improvements that keep it working.' },
+  { t: 'Defence engineering', d: 'Engineering for environments where equipment has to perform under heavy loads, harsh conditions and time pressure.' },
+  { t: 'Vehicle and equipment maintenance', d: 'An interest that grew directly out of working with rental machinery every day.' },
+  { t: 'Engineering leadership', d: 'Building the judgement to lead technical teams and make sound decisions with incomplete information.' },
+  { t: 'Technical innovation', d: 'Using simulation, design iteration and testing to find practical improvements.' },
+];
+---
+<Base title="About" description="About Omar Abdelwahed: mechanical engineering student at York University's Lassonde School of Engineering, with practical equipment experience and an ambition to serve as a CAF engineering officer.">
+  <PageHeader
+    num="01" label="About"
+    title="Practical engineering, built on fundamentals."
+    lede="A final-year mechanical engineering student who learned as much on a rental counter as in a lab."
+  />
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="prose reveal">
+        <p>
+          I'm completing my Bachelor of Engineering in Mechanical Engineering at the Lassonde School of Engineering,
+          York University, with graduation expected in {site.education.expected}. My coursework has covered
+          thermodynamics, fluid mechanics, heat transfer, mechanical vibrations and design, and several projects
+          that combined analysis with building and testing real hardware.
+        </p>
+        <p>
+          In summer 2026 I completed a co-op term as a Production/Manufacturing Assistant at The STEAM Project,
+          on a small team that produced more than 1,200 hands-on education kits for camp locations. By the end of
+          the term I was running laser cutters and 3D printers on my own, checking design files before production
+          runs, and improving how parts were laid out on laser-cut sheets. It confirmed that the side of
+          engineering I enjoy most is the hands-on one: machines, materials, and turning raw stock into finished parts.
+        </p>
+        <p>
+          Alongside my degree, I've worked in the Tool Rental department at Home Depot since 2023.
+          That work put me in front of machinery every day: checking equipment, working out why something
+          wasn't running properly, and making sure customers left knowing how to use it safely. It taught me
+          to respect how equipment behaves in real use, which is often different from how it behaves on paper.
+        </p>
+        <p>
+          I want to be an engineer who combines solid technical ability with practical experience, discipline
+          and the ability to lead. This portfolio is part of that: a record of projects I've completed, and of
+          the independent design and simulation work I'm doing to keep developing.
+        </p>
+      </div>
+      <aside class="side reveal">
+        <h2 class="side-h">Technical interests</h2>
+        <ul class="tags">
+          {interests.map((i) => <li class="tag">{i}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="container">
+      <p class="eyebrow reveal"><span class="num">02</span>Education</p>
+      <div class="entry frame reveal">
+        <div class="entry-main">
+          <h2 class="entry-title">{site.education.school}</h2>
+          <p class="entry-sub">{site.education.degree}</p>
+          {site.education.coursework?.length > 0 && (
+            <p class="entry-summary"><strong class="k">Relevant coursework:</strong> {site.education.coursework.join(', ')}</p>
+          )}
+        </div>
+        <dl class="entry-meta">
+          <div><dt>Expected graduation</dt><dd>{site.education.expected}</dd></div>
+          <div><dt>Location</dt><dd>{site.education.location}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <p class="eyebrow reveal"><span class="num">03</span>Professional experience</p>
+      {experience.map((job) => (
+        <div class="entry frame reveal">
+          <div class="entry-main">
+            <h2 class="entry-title">{job.organization}</h2>
+            <p class="entry-sub">{[job.title, job.department].filter(Boolean).join(' · ')}</p>
+            <p class="entry-summary">{job.summary}</p>
+            {job.stats && (
+              <ul class="stats">
+                {job.stats.map((st) => <li><span class="sv">{st.v}</span><span class="sk">{st.k}</span></li>)}
+              </ul>
+            )}
+            <ul class="points">
+              {job.points.map((pt) => <li>{pt}</li>)}
+            </ul>
+            {job.link && <a class="text-link" href={url(job.link.href)}>{job.link.label} <span class="arrow" aria-hidden="true">→</span></a>}
+          </div>
+          <dl class="entry-meta">
+            <div>
+              <dt>Dates</dt>
+              <dd>{job.dates || <span class="pending">To be added</span>}</dd>
+            </div>
+            {job.location && <div><dt>Location</dt><dd>{job.location}</dd></div>}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="section" id="activities">
+    <div class="container">
+      <p class="eyebrow reveal"><span class="num">04</span>Extracurricular</p>
+      {activities.map((a) => (
+        <div class="entry frame reveal">
+          <div class="entry-main">
+            <h2 class="entry-title">{a.organization}</h2>
+            <p class="entry-sub">{a.where}</p>
+            <ul class="points">{a.points.map((pt) => <li>{pt}</li>)}</ul>
+          </div>
+          <dl class="entry-meta">
+            {a.dates && <div><dt>Dates</dt><dd>{a.dates}</dd></div>}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ASPIRATIONS -->
+  <section class="section" id="aspirations">
+    <div class="container">
+      <div class="asp-head reveal">
+        <p class="eyebrow"><span class="num">05</span>Career aspirations</p>
+        <h2>Where I'm heading</h2>
+        <p class="lede">
+          I intend to pursue a commission as an engineering officer in the Canadian Armed Forces. I am not
+          currently a CAF member; the areas below are the direction I'm working toward and the reason behind
+          many of the projects on this site.
+        </p>
+      </div>
+      <ol class="asp-list">
+        {aspirations.map((a, i) => (
+          <li class="reveal">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{a.t}</h3>
+              <p>{a.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 4rem; align-items: start; }
+  .prose p { font-size: 1.08rem; }
+  .side { position: sticky; top: 6rem; border-left: 1px solid var(--line); padding-left: 2rem; }
+  .side-h { font: 500 0.72rem/1 var(--font-mono);  color: var(--muted); margin-bottom: 1.2rem; }
+
+  .entry {
+    display: grid; grid-template-columns: 1fr 260px; gap: 2.5rem;
+    background: var(--surface); border: 1px solid var(--line); padding: clamp(1.4rem, 3vw, 2.2rem);
+  }
+  .entry + .entry { margin-top: 1.25rem; }
+  .entry-title { font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin-bottom: 0.3rem; }
+  .entry-sub { color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+  .entry-summary { color: var(--text-2); }
+  .points { margin: 0; padding-left: 1.2rem; color: var(--text-2); }
+  .points li { margin-bottom: 0.4rem; }
+  .points li::marker { color: var(--accent-dim); }
+  .entry-meta { margin: 0; display: grid; gap: 1rem; align-content: start; border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  .entry-meta dt { font: 0.66rem/1 var(--font-mono);  color: var(--muted); margin-bottom: 0.4rem; }
+  .entry-meta dd { margin: 0; }
+  .entry-summary .k { color: var(--text); font-weight: 500; }
+  .stats { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .stats li { background: var(--bg, #0b0f17); padding: 0.9rem 1rem; display: grid; gap: 0.35rem; align-content: start; }
+  .stats .sv { font: 500 1.25rem/1.1 var(--font-mono); color: var(--accent); }
+  .stats .sk { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+  .entry .text-link { display: inline-block; margin-top: 1rem; }
+  .pending { font-family: var(--font-mono); font-size: 0.8rem; color: var(--warn); }
+
+  .asp-head { max-width: 760px; margin-bottom: 2.5rem; }
+  .asp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+  .asp-list li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .asp-list .n { font: 0.78rem/1.9 var(--font-mono); color: var(--muted); }
+  .asp-list h3 { font-size: 1.08rem; margin-bottom: 0.4rem; }
+  .asp-list p { margin: 0; color: var(--text-2); font-size: 0.96rem; }
+
+  @media (max-width: 860px) {
+    .two-col, .entry, .asp-list { grid-template-columns: 1fr; }
+    .two-col { gap: 2.5rem; }
+    .side { position: static; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    .entry { gap: 1.5rem; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .entry-meta { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.2rem; grid-template-columns: 1fr 1fr; }
+  }
+</style>

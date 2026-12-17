@@ -1,0 +1,25 @@
+{
+  "name": "Omar Abdelwahed",
+  "subtitle": "Mechanical Engineering Student | Design, Manufacturing & Engineering Analysis",
+  "shortRole": "Mechanical Engineering Student",
+  "location": "Richmond Hill, Ontario",
+  "description": "Engineering portfolio of Omar Abdelwahed, a mechanical engineering student at York University's Lassonde School of Engineering. Projects in mechanical design, CFD, FEA, thermodynamics and experimental engineering.",
+  "email": "ohabdelwahed@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/omar-abdelwahed-b1558b237/",
+  "github": "",
+  "resumePdf": "",
+  "resumeUpdated": "",
+  "education": {
+    "school": "York University — Lassonde School of Engineering",
+    "degree": "Specialized Honours Bachelor of Engineering — Mechanical Engineering",
+    "expected": "May 2027",
+    "location": "Toronto, Ontario",
+    "coursework": [
+      "Mechanical Design",
+      "Thermal and Fluid Sciences",
+      "Materials and Structural Analysis",
+      "Simulations",
+      "Macro and Micro Manufacturing"
+    ]
+  }
+}
