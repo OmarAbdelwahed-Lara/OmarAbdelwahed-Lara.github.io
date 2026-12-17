@@ -3,6 +3,7 @@ title: Electronics Cooling Optimization
 summary: Design and CFD comparison of several heat sink geometries, investigating airflow, temperature distribution and cooling performance.
 type: independent
 group: planned
+hidden: true
 status: Planned
 categories: [CAD, CFD, Heat Transfer]
 tools: [SolidWorks, STAR-CCM+]

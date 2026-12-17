@@ -3,6 +3,7 @@ title: Lightweight Structural Bracket Optimization
 summary: Design of a mechanical mounting bracket, using finite element analysis to reduce mass while maintaining an appropriate factor of safety.
 type: independent
 group: planned
+hidden: true
 status: Planned
 categories: [CAD, FEA, Mechanical Design]
 tools: [SolidWorks, SolidWorks Simulation]

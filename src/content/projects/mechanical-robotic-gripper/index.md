@@ -3,6 +3,7 @@ title: Mechanical Robotic Gripper
 summary: Development of a functional mechanical gripper, investigating actuation requirements, motion and manufacturing considerations.
 type: independent
 group: planned
+hidden: true
 status: Planned
 categories: [CAD, Mechanical Design]
 tools: [SolidWorks]

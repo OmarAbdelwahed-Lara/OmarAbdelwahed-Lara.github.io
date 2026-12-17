@@ -3,6 +3,7 @@ title: Off-Road Vehicle Suspension System
 summary: Design of a suspension assembly for a utility vehicle, investigating mechanical loads, suspension travel, vibration and component performance.
 type: independent
 group: planned
+hidden: true
 status: Planned
 categories: [CAD, FEA, Mechanical Design, MATLAB]
 tools: [SolidWorks, MATLAB]

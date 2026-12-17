@@ -75,7 +75,7 @@
         {
           "name": "Heat transfer",
           "status": "coursework",
-          "note": "Thermal and Fluid Sciences coursework; applied in the planned electronics cooling study.",
+          "note": "Thermal and Fluid Sciences coursework.",
           "evidence": []
         },
         {
@@ -156,7 +156,7 @@
         {
           "name": "STAR-CCM+",
           "status": "developing",
-          "note": "CFD for the planned cooling, aerodynamics and manifold studies.",
+          "note": "Learning CFD on my own.",
           "evidence": []
         }
       ]

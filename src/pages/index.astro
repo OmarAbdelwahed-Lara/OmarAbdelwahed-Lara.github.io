@@ -13,7 +13,6 @@ const byOrder = (a: any, b: any) => a.data.order - b.data.order;
 // Featured order follows Omar's ranking
 const featuredOrder = ['natural-fibre-composite-ski', 'electric-powered-rover', 'floating-solar-tracker', 'generative-design-fuel-lever', 'laser-cutting-layout-optimization', 'cross-campus-conservation-capstone'];
 const featured = featuredOrder.map((id) => all.find((p) => p.id === id)).filter(Boolean) as typeof all;
-const planned = all.filter((p) => p.data.group === 'planned').sort(byOrder);
 
 const specs = [
   { k: 'Program', v: 'B.Eng. Mechanical' },
@@ -83,52 +82,6 @@ const specs = [
     </div>
   </section>
 
-  <!-- PLANNED INDEPENDENT WORK -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow"><span class="num">02</span>Independent work</p>
-          <h2>What I'm building next</h2>
-        </div>
-        <a class="text-link" href={url('/projects/#independent')}>Project plans <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <p class="lede reveal">
-        A series of self-directed design and simulation studies, started over winter break 2026. Each one is listed
-        here as planned until there is real work to show.
-      </p>
-      <ol class="plan-list reveal">
-        {planned.map((p, i) => (
-          <li>
-            <a href={url(`/projects/${p.id}/`)}>
-              <span class="n">P{String(i + 1).padStart(2, '0')}</span>
-              <span class="t">{p.data.title}</span>
-              <span class="c">{p.data.categories.join(' · ')}</span>
-              <span class="status" data-status={p.data.status}>{p.data.status}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- DIRECTION -->
-  <section class="section">
-    <div class="container direction reveal">
-      <div>
-        <p class="eyebrow"><span class="num">03</span>Direction</p>
-        <h2>Engineering, with a view to service</h2>
-      </div>
-      <div>
-        <p class="lede">
-          My long-term goal is to serve as a commissioned engineering officer in the Canadian Armed Forces,
-          with Electrical and Mechanical Engineering (EME) Officer as my first choice. I'm interested in how
-          vehicles and equipment are kept reliable in demanding conditions, and in leading the people who do that work.
-        </p>
-        <a class="text-link" href={url('/about/#aspirations')}>Career aspirations <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>

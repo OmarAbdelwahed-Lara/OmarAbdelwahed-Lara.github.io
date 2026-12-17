@@ -3,6 +3,7 @@ title: Automotive Aerodynamic Optimization
 summary: CFD study of a simplified vehicle body, investigating drag, airflow and pressure distribution, and how shape changes affect them.
 type: independent
 group: planned
+hidden: true
 status: Planned
 categories: [CAD, CFD]
 tools: [SolidWorks, STAR-CCM+]

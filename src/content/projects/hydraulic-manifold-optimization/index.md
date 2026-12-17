@@ -3,6 +3,7 @@ title: Hydraulic Manifold Optimization
 summary: CFD investigation of internal flow and pressure losses in a hydraulic manifold, and geometric changes to reduce them.
 type: independent
 group: planned
+hidden: true
 status: Planned
 categories: [CAD, CFD]
 tools: [SolidWorks, STAR-CCM+]

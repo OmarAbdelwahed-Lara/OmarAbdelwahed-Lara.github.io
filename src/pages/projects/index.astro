@@ -15,11 +15,11 @@ const groups = (Object.keys(GROUPS) as (keyof typeof GROUPS)[])
   .filter((g) => g.items.length > 0);
 const used = CATEGORIES.filter((c) => all.filter((p) => p.data.categories.includes(c)).length >= 2);
 ---
-<Base title="Engineering Projects" description="Engineering projects by Omar Abdelwahed: manufacturing case studies from a co-op term, university design projects and independent CAD, CFD and FEA studies.">
+<Base title="Engineering Projects" description="Engineering projects by Omar Abdelwahed: manufacturing case studies from a co-op term and university design projects.">
   <PageHeader
     num="02" label="Projects"
     title="Engineering projects"
-    lede="Design, mechatronics and manufacturing work, from university projects to my co-op, plus what I'm building next."
+    lede="Design, mechatronics and manufacturing work, from university projects to my co-op."
   >
     <div class="filters" role="group" aria-label="Filter projects by category">
       <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
@@ -44,6 +44,7 @@ const used = CATEGORIES.filter((c) => all.filter((p) => p.data.categories.includ
     </section>
   ))}
 
+  {independent.length > 0 && (
   <section class="section group" id="independent">
     <div class="container">
       <div class="group-head">
@@ -64,6 +65,7 @@ const used = CATEGORIES.filter((c) => all.filter((p) => p.data.categories.includ
       <p class="empty muted" hidden>No independent projects in this category yet.</p>
     </div>
   </section>
+  )}
 
   <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
 </Base>
