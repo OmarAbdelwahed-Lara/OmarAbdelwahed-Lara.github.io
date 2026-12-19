@@ -1,6 +1,6 @@
 ---
 title: Catching Design-File Errors Before Production
-summary: Pre-production checks on laser-cutting files, including catching an engraving line set as a full cut before a batch of ~50–80 units, which prevented dozens of defective parts.
+summary: Checked laser-cutting files before each run. Caught an engraving line set as a full cut before a ~50–80 unit batch, which would have ruined every part.
 type: professional
 group: manufacturing
 status: Completed
@@ -10,8 +10,8 @@ completed: "August 2026"
 course: "Co-op: The STEAM Project"
 team: "~4-person production team"
 myContribution:
-  - Reviewed design files before production and caught the cut/engrave error.
-  - Corrected the file, or escalated to my supervisor when the design intent was unclear.
+  - Checked design files before production and caught the cut/engrave error.
+  - Fixed the file, or asked my supervisor when I wasn't sure what the design was meant to be.
 highlight: "Caught before a ~50–80 unit run"
 writeupPending: false
 downloads: []
@@ -21,41 +21,26 @@ order: 11
 
 ## Overview
 
-Some production runs at The STEAM Project were ~50–80 identical units. A small mistake in a design file doesn't stay small at that volume: it repeats on every part. I made a habit of checking each file before starting a run instead of assuming it was ready to manufacture.
+Some of our runs were ~50–80 of the same part, so one mistake in a file gets repeated on every single piece. I got in the habit of checking every file before cutting instead of assuming it was ready.
 
 ## The catch
 
-While reviewing a file before production, I noticed that a line meant to be **engraved** had been set as a **full cut**. Run as-is, the laser would have cut straight through every part in the batch instead of marking it.
+While checking a file, I saw that a line meant to be engraved was set as a full cut. If we'd run it, the laser would have cut through every part in the batch instead of just marking it. I fixed the setting and double-checked the rest of the job before anything was cut. That saved what could have been dozens of bad parts, plus the material, laser time and rework.
 
-I checked the rest of the job too:
+## My checklist
 
-- cut and engrave settings
-- dimensions
-- material type and thickness
-- layout and orientation
+By the end of the term I ran through this before every laser job:
 
-Then I corrected the setting before any parts were cut.
+1. The file opens and imports properly.
+2. Parts are the right size.
+3. The right material, thickness and sheet size are loaded.
+4. Each line is set to cut or engrave correctly, with the right power and speed.
+5. The layout and orientation on the bed are right.
+6. The machine origin is set. A shifted origin ruins the whole sheet.
+7. The exhaust, chiller and vacuum are on.
 
-## Result
+This also caught shifted origins, wrong dimensions, files that needed to be imported differently, and material that wasn't placed right.
 
-Because the batch could have been ~50–80 units, catching it before cutting prevented potentially dozens of defective parts, along with the wasted material, laser time and rework that would have followed.
+## What I took from it
 
-## My pre-production checklist
-
-Over the term this became a routine I ran before every laser job:
-
-1. **File:** opens and imports correctly; no corrupted or missing elements.
-2. **Dimensions:** parts sized correctly for the project and the sheet.
-3. **Material:** correct type, thickness and sheet size loaded.
-4. **Settings:** cut vs. engrave set correctly for each line; power and speed suit the material.
-5. **Layout:** orientation and placement on the bed.
-6. **Machine origin:** set and verified, since a shifted origin ruins a whole sheet.
-7. **Support equipment:** exhaust, chiller and vacuum running.
-
-Other problems this caught or helped fix during the term included shifted origins, incorrect dimensions, files that needed to be imported a different way, and improperly positioned material.
-
-## Lessons learned
-
-- One extra minute verifying a file can prevent a much larger loss later.
-- Knowing when to fix something myself and when to ask is part of the job. If a design's intent wasn't clear, I asked my supervisor instead of guessing.
-- Quality control is cheapest before the first cut.
+A minute of checking is a lot cheaper than a ruined batch. I also learned when to fix something myself and when to ask. If I wasn't sure what a design was supposed to be, I asked my supervisor instead of guessing.

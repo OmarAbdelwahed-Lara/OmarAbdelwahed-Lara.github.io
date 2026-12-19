@@ -24,7 +24,7 @@ export const CATEGORIES = [
 export const GROUPS = {
   'mech-design': { title: 'Mechanical design & product development', blurb: 'Mechanisms, vehicles and parts, from CAD to prototype.' },
   mechatronics: { title: 'Mechatronics & automation', blurb: 'Sensors, motors and code working together.' },
-  manufacturing: { title: 'Manufacturing case studies', blurb: 'From my co-op as a Production/Manufacturing Assistant at The STEAM Project, summer 2026. Numbers marked ~ are approximate.' },
+  manufacturing: { title: 'Manufacturing case studies', blurb: 'From my co-op at The STEAM Project, summer 2026. Numbers with ~ are approximate.' },
   capstone: { title: 'Capstone', blurb: 'My senior interdisciplinary capstone, in progress.' },
   'thermal-fluid': { title: 'Thermal & fluid engineering', blurb: 'Thermodynamics and fluid mechanics, applied and measured.' },
   computational: { title: 'Computational engineering', blurb: 'Modelling and analysis in MATLAB.' },

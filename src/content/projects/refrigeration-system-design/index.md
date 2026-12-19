@@ -1,6 +1,6 @@
 ---
 title: Refrigeration System Design
-summary: Two vapour-compression refrigeration system designs in Danfoss Coolselector, one using R-452A and one using R-404A.
+summary: Two refrigeration system designs in Danfoss Coolselector, one with R-452A and one with R-404A.
 type: university
 group: thermal-fluid
 status: Completed
@@ -18,22 +18,12 @@ order: 31
 
 ## Overview
 
-Two design assignments in MECH 3201 applied thermodynamics to real refrigeration hardware. In each one I worked through a vapour-compression cycle and used Danfoss **Coolselector** to select components for a given refrigerant.
+Two assignments in my thermodynamics course where we designed real refrigeration systems. For each one I analysed the vapour-compression cycle and picked components in Danfoss Coolselector.
 
-## R-452A system
+- **R-452A system:** refrigerant properties, cycle analysis at the design conditions, component selection and system performance.
+- **R-404A system (December 2025):** refrigerant properties, cycle analysis, component selection and energy performance.
 
-- Refrigerant selection and properties
-- Vapour-compression cycle analysis at the design operating conditions
-- Component selection in Coolselector
-- Evaluation of system performance
-
-## R-404A system (December 2025)
-
-- Refrigerant properties and cycle analysis
-- Component selection and operating conditions
-- Energy performance of the system
-
-The two designs were separate assignments with their own conditions, so they aren't a direct comparison of the refrigerants.
+They were separate assignments with different conditions, so they aren't a direct comparison of the two refrigerants.
 
 <!-- TO ADD (this note is not shown on the website):
 Operating temperatures, cooling capacity, compressor selection, COP, mass flow rate, and a Coolselector screenshot or cycle diagram for each.
