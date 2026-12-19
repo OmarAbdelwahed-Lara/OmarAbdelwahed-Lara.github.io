@@ -9,7 +9,7 @@ const byOrder = (a: any, b: any) => a.data.order - b.data.order;
 const SECTIONS = [
   { id: 'mech-design', title: 'Mechanical design', note: '', groups: ['mech-design'] },
   { id: 'mechatronics', title: 'Mechatronics', note: '', groups: ['mechatronics'] },
-  { id: 'manufacturing', title: 'Manufacturing', note: 'From my co-op at The STEAM Project, summer 2026. Numbers marked ~ are approximate.', groups: ['manufacturing'] },
+  { id: 'manufacturing', title: 'Manufacturing', note: 'From my co-op at The STEAM Project, summer 2026. Numbers with ~ are approximate.', groups: ['manufacturing'] },
   { id: 'more', title: 'More university projects', note: '', groups: ['capstone', 'thermal-fluid', 'computational'] },
 ];
 const groups = SECTIONS
@@ -20,7 +20,7 @@ const groups = SECTIONS
   <PageHeader
     num="02" label="Projects"
     title="Engineering projects"
-    lede="University projects and my co-op work, grouped by type."
+    lede="School projects and work from my co-op."
   />
 
   {groups.map((g) => (

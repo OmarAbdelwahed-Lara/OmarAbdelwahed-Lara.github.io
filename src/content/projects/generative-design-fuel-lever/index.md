@@ -1,6 +1,6 @@
 ---
 title: Fuel Nozzle Lever Optimization
-summary: Modelled a fuel nozzle lever in SolidWorks, then used Fusion 360 generative design to explore lighter, manufacturable versions in three aluminium alloys.
+summary: Modelled a fuel nozzle lever in SolidWorks, then used Fusion 360 generative design to find lighter versions in three aluminium alloys.
 type: university
 group: mech-design
 status: Completed
@@ -21,25 +21,25 @@ order: 3
 
 ## The brief
 
-Redesign the lever on a fuel nozzle, the part that opens the valve when you squeeze it, so it is **lightweight**, **strong enough**, and **manufacturable**.
+Redesign the lever on a fuel nozzle (the part you squeeze to open the valve) so it's light, strong enough, and can actually be made.
 
 ## Setup
 
-1. Modelled the starting lever in **SolidWorks** from the provided sketches and dimensions, then brought it into **Fusion 360**.
-2. Defined **preserve geometry** (pivot hole, grip, valve-linkage slots) and **obstacle geometry** (clearance around the pivot and linkage). Fixing an overlap between the two took a few tries.
-3. Applied a squeeze load at the handle with the reaction at the pivot, and a **safety factor target of 2.0**.
-4. Compared three aluminium alloys: **7075** (strength-to-weight), **A356-T6** (casting) and **AlSi10Mg** (additive manufacturing).
+1. Modelled the original lever in SolidWorks from the given sketches and dimensions, then brought it into Fusion 360.
+2. Marked the areas the software had to keep (pivot hole, grip, valve slots) and the areas it had to stay out of (clearance around the pivot and linkage). These overlapped at first and took a few tries to fix.
+3. Put a squeeze load on the handle, held it at the pivot, and set a target safety factor of 2.0.
+4. Tried three aluminium alloys: 7075 (strong for its weight), A356-T6 (for casting) and AlSi10Mg (for 3D printing metal).
 
 ![Loads and constraints on the preserve geometry](./constraints.jpg)
 
 ## Outcomes
 
-Fusion 360 produced several designs. Two stood out:
+Fusion 360 gave several designs. Two stood out:
 
-- **Outcome 2:** A356-T6 aluminium, shaped for **casting**.
-- **Outcome 3:** AlSi10Mg aluminium, generated with **unrestricted** manufacturing constraints, the kind of shape suited to additive manufacturing.
+- **Outcome 2:** A356-T6, shaped to be cast.
+- **Outcome 3:** AlSi10Mg with no manufacturing limits, the kind of shape you'd 3D print.
 
-In simulation, both stayed far above the 2.0 safety factor target, and Outcome 3 had slightly lower mass, stress and displacement than Outcome 2. These are simulated results only. Neither lever was manufactured or physically tested.
+Both were well above the 2.0 safety factor in simulation, and Outcome 3 was slightly lighter with less stress and displacement. These are simulation results only. Neither lever was made or tested.
 
 ![Outcome 2, cast A356-T6](./outcome-2.jpg)
 
@@ -51,10 +51,8 @@ Re-check the units, loads and reported mass (4.3–4.4 kg) and safety factors (3
 
 ## Recommendation
 
-I recommended **Outcome 3** for its slightly lower mass, stress and displacement in simulation. **Outcome 2** is the better fit if the lever will be mass-produced by casting.
+I recommended Outcome 3 because it did slightly better in simulation. If the lever were going to be mass-produced by casting, Outcome 2 would make more sense.
 
 ## What I learned
 
-- Setting up preserve and obstacle geometry carefully matters more than the solve itself.
-- The process you plan to use changes the shape you get, so material and process are design decisions.
-- Both outcomes were far stronger than needed in simulation. A next step would be to re-check the load case and run a tighter study that trades some of that margin for less mass.
+Getting the setup right mattered more than the solve itself. How you plan to make the part also changes the shape you get, so material and process are part of the design. Both designs were way stronger than they needed to be, so next I'd double-check the load case and trade some of that extra strength for less weight.

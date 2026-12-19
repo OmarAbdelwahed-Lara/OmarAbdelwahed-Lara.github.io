@@ -5,7 +5,7 @@
     "title": "Production/Manufacturing Assistant (Co-op)",
     "dates": "May 2026 – Aug 2026",
     "location": "Richmond Hill, ON",
-    "summary": "Co-op term on a small production team that manufactures, checks and packs hands-on STEAM education kits for the organization's camp locations. I worked from digital design files and raw material through laser cutting, 3D printing, assembly, quality checks and packing.",
+    "summary": "Co-op on a small team that makes, checks and packs STEAM education kits for summer camps. I worked on every step, from the design files and raw material through laser cutting, 3D printing, assembly, quality checks and packing.",
     "stats": [
       {
         "v": "1,200+",
@@ -25,12 +25,12 @@
       }
     ],
     "points": [
-      "Contributed to the manufacture, assembly, quality control and packing of 1,200+ STEAM project kits with a ~4-person production team supplying ~5 camp locations, personally working on 300+ kits.",
-      "Operated 2 laser cutters (including Epilog laser and engraving equipment) and Prusa and Bambu 3D printers independently by the end of the term: setting machine origins, verifying cut and engrave settings, and troubleshooting failed cuts and prints.",
-      "Re-dimensioned and re-arranged parts on laser-cutting sheets to fit more components per run, reducing wasted material and extra machine runs; the improvement was recognized by the production manager.",
-      "Checked design files before production batches of ~50–80 units and caught an engraving line set as a full cut, preventing a batch of defective parts, wasted material and rework.",
-      "Monitored inventory and submitted precise material requests (item, specification, quantity, project, deadline and urgency) so shortages were flagged before they delayed shipments.",
-      "Helped the team raise its one-day record from ~40 to ~60 completed kits."
+      "Helped make, assemble, check and pack 1,200+ STEAM kits with a ~4-person team supplying ~5 camp locations. Worked on 300+ of them myself.",
+      "Ran 2 laser cutters (including Epilog laser and engraving equipment) and Prusa and Bambu 3D printers on my own by the end of the term. Set origins, checked cut and engrave settings, and fixed failed cuts and prints.",
+      "Re-sized and re-arranged parts on laser-cutting sheets to fit more per run, cutting wasted material and extra runs. My production manager recognized the change.",
+      "Checked design files before batches of ~50–80 units and caught an engraving line set as a full cut, which would have ruined the whole batch.",
+      "Tracked inventory and sent detailed material requests (item, spec, quantity, project, deadline, urgency) so shortages were caught before they delayed shipments.",
+      "Helped the team raise its best day from ~40 to ~60 finished kits."
     ],
     "link": {
       "label": "Read the co-op case studies",
@@ -43,13 +43,13 @@
     "title": "Engineering Intern",
     "dates": "May 2024 – Sept 2024",
     "location": "Toronto, ON",
-    "summary": "Mechanical design and prototyping of a modular, battery-powered rover.",
+    "summary": "Designed and prototyped a modular, battery-powered rover.",
     "points": [
-      "Designed and developed a modular, battery-powered rover for environmental monitoring, aligned with UN Climate Action goals.",
-      "Delivered a lightweight chassis with a detachable three-position gearbox.",
-      "Used SolidWorks for mechanical design and 3D printing for rapid prototyping.",
-      "Worked with the team on testing, performance tuning and design reliability.",
-      "Presented project outcomes to stakeholders."
+      "Designed a modular, battery-powered rover for environmental monitoring, tied to the UN Climate Action goals.",
+      "Built a lightweight chassis with a detachable three-position gearbox.",
+      "Designed it in SolidWorks and 3D printed parts to test them quickly.",
+      "Tested and tuned the rover with the team to make it more reliable.",
+      "Presented the results to stakeholders."
     ],
     "link": {
       "label": "See the rover project",
@@ -62,12 +62,12 @@
     "title": "Tool Rental Associate",
     "dates": "May 2023 – Present",
     "location": "Richmond Hill, ON",
-    "summary": "Hands-on maintenance and repair of the construction and industrial equipment we rent out, and the technical advice that goes with it.",
+    "summary": "I maintain and repair the construction and industrial equipment we rent out, and help customers pick the right tool.",
     "points": [
-      "Diagnose and repair construction and industrial tools, using mechanical troubleshooting to keep equipment running safely.",
-      "Guide customers on choosing the right tool and operating it safely.",
-      "Carry out preventative maintenance and inspections to extend equipment life and keep it performing.",
-      "Work with the team to streamline inventory and speed up service turnaround, building hands-on experience with pneumatic and hydraulic systems."
+      "Diagnose and repair construction and industrial tools so they're safe to rent.",
+      "Help customers choose the right tool and show them how to use it safely.",
+      "Do regular maintenance and inspections to keep equipment running longer.",
+      "Work with the team to keep inventory organized and get customers served faster. Hands-on with pneumatic and hydraulic equipment."
     ]
   }
 ]

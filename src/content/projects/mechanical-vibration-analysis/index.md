@@ -1,6 +1,6 @@
 ---
 title: Vibration Analysis in MATLAB
-summary: Computational assignments modelling mechanical vibration, processing measured datasets and plotting system response in MATLAB.
+summary: MATLAB assignments modelling mechanical vibration, processing measured data and plotting how systems respond.
 type: university
 group: computational
 status: Completed
@@ -18,12 +18,7 @@ order: 50
 
 ## Overview
 
-A set of computational assignments in mechanical vibrations. The work involved:
-
-- building mathematical models of mechanical systems,
-- loading and processing measured data from MATLAB `.mat` datasets,
-- solving for system response numerically,
-- presenting results as clear plots.
+A set of MATLAB assignments for my Mechanical Vibrations course. I built models of mechanical systems, loaded and processed measured data from `.mat` files, solved for how the systems respond, and plotted the results.
 
 <!-- TO ADD (this note is not shown on the website):
 The specific systems analysed (for example a damped single-DOF system), key plots and results, and the course code.
